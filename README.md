@@ -31,7 +31,7 @@ Los nombres de meses y días salen del idioma del sistema.
 ./gradlew testDebugUnitTest  # tests de la lógica de calendario y del dibujo
 ```
 
-Los tests de dibujo (`YearCalendarRendererTest`) usan Robolectric con gráficos nativos. Generan imágenes de ejemplo en `app/build/calendar-previews/`.
+Los tests de dibujo (`YearCalendarRendererTest`) usan Robolectric con gráficos nativos. Generan imágenes de ejemplo en `app/build/calendar-previews/`. Robolectric descarga por su cuenta un runtime de Android. Si esa descarga falla (sin conexión o detrás de un proxy), puedes bajar antes los jars `android-all-instrumented` a una carpeta y pasarla con `-ProbolectricDepsDir=/ruta`.
 
 ## Limitaciones conocidas
 

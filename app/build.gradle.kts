@@ -36,6 +36,14 @@ android {
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
+        unitTests.all { test ->
+            // Optional: -ProbolectricDepsDir=/path to use pre-downloaded Android runtime jars
+            // instead of letting Robolectric fetch them (useful offline or behind proxies).
+            project.findProperty("robolectricDepsDir")?.let { dir ->
+                test.systemProperty("robolectric.offline", "true")
+                test.systemProperty("robolectric.dependency.dir", dir.toString())
+            }
+        }
     }
 }
 
