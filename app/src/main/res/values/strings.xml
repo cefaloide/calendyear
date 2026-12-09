@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CalendYear</string>
+    <string name="preview">Vista previa del calendario</string>
+    <string name="section_style">Apariencia</string>
+    <string name="dark_theme">Tema oscuro</string>
+    <string name="week_starts_monday">La semana empieza en lunes</string>
+    <string name="dim_past_days">Atenuar los días pasados</string>
+    <string name="accent_color">Color de resaltado</string>
+    <string name="section_lock_screen">Pantalla de bloqueo</string>
+    <string name="auto_update">Actualizar automáticamente cada día</string>
+    <string name="auto_update_hint">Cambia el fondo de la pantalla de bloqueo poco después de medianoche, al reiniciar y al cambiar la fecha o la zona horaria.</string>
+    <string name="apply">Poner en la pantalla de bloqueo</string>
+    <string name="applied">Calendario puesto en la pantalla de bloqueo</string>
+    <string name="not_allowed">Este dispositivo no permite cambiar el fondo de pantalla</string>
+    <string name="failed">No se pudo cambiar el fondo de pantalla</string>
+</resources>
