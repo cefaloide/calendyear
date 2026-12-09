@@ -1,0 +1,134 @@
+package com.calendyear.app
+
+import android.graphics.drawable.GradientDrawable
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.View
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.materialswitch.MaterialSwitch
+import java.util.concurrent.Executors
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var settings: Settings
+    private lateinit var preview: ImageView
+    private lateinit var colorRow: LinearLayout
+
+    private val executor = Executors.newSingleThreadExecutor()
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+        settings = Settings(this)
+
+        preview = findViewById(R.id.preview)
+        colorRow = findViewById(R.id.color_row)
+
+        bindSwitch(R.id.switch_dark, settings.darkTheme) { settings.darkTheme = it }
+        bindSwitch(R.id.switch_monday, settings.weekStartsMonday) { settings.weekStartsMonday = it }
+        bindSwitch(R.id.switch_dim_past, settings.dimPastDays) { settings.dimPastDays = it }
+
+        findViewById<MaterialSwitch>(R.id.switch_auto).apply {
+            isChecked = settings.autoUpdate
+            setOnCheckedChangeListener { _, checked ->
+                settings.autoUpdate = checked
+                if (checked) {
+                    DailyScheduler.scheduleNext(this@MainActivity)
+                    applyWallpaper()
+                } else {
+                    DailyScheduler.cancel(this@MainActivity)
+                }
+            }
+        }
+
+        findViewById<Button>(R.id.button_apply).setOnClickListener { applyWallpaper() }
+
+        buildColorRow()
+        refreshPreview()
+    }
+
+    override fun onDestroy() {
+        executor.shutdown()
+        super.onDestroy()
+    }
+
+    private fun bindSwitch(id: Int, initial: Boolean, onChange: (Boolean) -> Unit) {
+        findViewById<MaterialSwitch>(id).apply {
+            isChecked = initial
+            setOnCheckedChangeListener { _, checked ->
+                onChange(checked)
+                onStyleChanged()
+            }
+        }
+    }
+
+    /** Re-render the preview and, if auto update is on, the wallpaper too. */
+    private fun onStyleChanged() {
+        refreshPreview()
+        if (settings.autoUpdate) applyWallpaper(showToast = false)
+    }
+
+    private fun buildColorRow() {
+        val size = resources.getDimensionPixelSize(R.dimen.color_swatch_size)
+        val margin = resources.getDimensionPixelSize(R.dimen.color_swatch_margin)
+        val stroke = resources.getDimensionPixelSize(R.dimen.color_swatch_stroke)
+        val strokeColor = getColor(R.color.swatch_selected)
+
+        colorRow.removeAllViews()
+        for (color in CalendarStyle.ACCENTS) {
+            val swatch = View(this).apply {
+                layoutParams = LinearLayout.LayoutParams(size, size).apply {
+                    marginEnd = margin
+                }
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(color)
+                    if (color == settings.accentColor) setStroke(stroke, strokeColor)
+                }
+                contentDescription = getString(R.string.accent_color)
+                setOnClickListener {
+                    settings.accentColor = color
+                    buildColorRow()
+                    onStyleChanged()
+                }
+            }
+            colorRow.addView(swatch)
+        }
+    }
+
+    private fun refreshPreview() {
+        val style = settings.style()
+        val (screenW, screenH) = LockScreenWallpaper.screenSize(this)
+        // Half resolution is plenty for the on-screen preview.
+        val w = screenW / 2
+        val h = screenH / 2
+        executor.execute {
+            val bitmap = YearCalendarRenderer.render(w, h, style)
+            mainHandler.post {
+                if (!isDestroyed) preview.setImageBitmap(bitmap)
+            }
+        }
+    }
+
+    private fun applyWallpaper(showToast: Boolean = true) {
+        val appContext = applicationContext
+        executor.execute {
+            val result = LockScreenWallpaper.apply(appContext)
+            if (!showToast && result is LockScreenWallpaper.Result.Success) return@execute
+            val message = when (result) {
+                LockScreenWallpaper.Result.Success -> R.string.applied
+                LockScreenWallpaper.Result.NotAllowed -> R.string.not_allowed
+                is LockScreenWallpaper.Result.Failed -> R.string.failed
+            }
+            mainHandler.post {
+                Toast.makeText(appContext, message, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+}
