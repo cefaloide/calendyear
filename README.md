@@ -28,8 +28,10 @@ Los nombres de meses y días salen del idioma del sistema.
 
 ```bash
 ./gradlew assembleDebug      # APK en app/build/outputs/apk/debug/
-./gradlew testDebugUnitTest  # tests de la lógica de calendario
+./gradlew testDebugUnitTest  # tests de la lógica de calendario y del dibujo
 ```
+
+Los tests de dibujo (`YearCalendarRendererTest`) usan Robolectric con gráficos nativos. Generan imágenes de ejemplo en `app/build/calendar-previews/`.
 
 ## Limitaciones conocidas
 
