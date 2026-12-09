@@ -19,6 +19,12 @@ App Android que pone como fondo de la **pantalla de bloqueo** un calendario del 
 
 Los nombres de meses y días salen del idioma del sistema.
 
+## Descargar el APK
+
+Cada push a `main` compila la app con GitHub Actions y publica el APK en la release **latest** del repositorio (Releases → latest → `CalendYear.apk`).
+
+Para instalarlo, ábrelo en el móvil y permite «Instalar apps desconocidas» para la app desde la que lo abras. Es un APK de depuración, pensado para uso personal y no para Google Play.
+
 ## Requisitos
 
 - Android 8.0 (API 26) o superior
