@@ -86,6 +86,17 @@ class MainActivityTest {
         saveScreenshot(activity.window.decorView.rootView, "settings-screen-en")
     }
 
+    @Test
+    fun settingsScreenInSpanish() {
+        val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        activity.findViewById<RadioButton>(R.id.season_cards).performClick()
+        Thread.sleep(1500)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
+        assertEquals("Idioma", activity.getString(R.string.section_language))
+        assertTrue(activity.findViewById<RadioButton>(R.id.language_system).isChecked)
+        saveScreenshot(activity.window.decorView.rootView, "settings-screen-es")
+    }
+
     private fun saveScreenshot(view: View, name: String) {
         view.jumpDrawablesToCurrentState()
         val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)

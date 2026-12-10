@@ -2,6 +2,10 @@
 
 App Android que pone como fondo de la **pantalla de bloqueo** un calendario del año completo (12 meses en una cuadrícula de 3 × 4), con el **día actual resaltado**. La imagen se regenera cada día poco después de medianoche.
 
+<p align="center">
+  <img src="docs/images/estaciones-tarjetas.png" width="360" alt="Calendario anual con el fondo de cada mes tintado según la estación y el 10 de diciembre resaltado">
+</p>
+
 ## Cómo funciona
 
 1. `YearCalendarRenderer` dibuja el calendario con `Canvas` a la resolución real de la pantalla. Deja libre la parte superior (≈30 %) para el reloj y la inferior (≈10 %) para los accesos directos de la pantalla de bloqueo.
@@ -10,6 +14,8 @@ App Android que pone como fondo de la **pantalla de bloqueo** un calendario del 
 4. `UpdateReceiver` regenera el fondo y reprograma la alarma. Se activa a medianoche, al reiniciar el móvil, al actualizar la app y cuando cambian la hora o la zona horaria.
 
 ## Opciones
+
+<img src="docs/images/ajustes.png" align="right" width="230" alt="Pantalla de ajustes de la app">
 
 - Tema claro u oscuro
 - Semana que empieza en lunes o en domingo
@@ -22,6 +28,12 @@ App Android que pone como fondo de la **pantalla de bloqueo** un calendario del 
 - Hemisferio sur (invierte las estaciones)
 - Actualización automática diaria (si está desactivada, el fondo solo cambia al pulsar «Poner en la pantalla de bloqueo»)
 
+<br clear="right">
+
+| Tema oscuro | Tema claro |
+| :---: | :---: |
+| <img src="docs/images/calendario-oscuro.png" width="300" alt="Tema oscuro"> | <img src="docs/images/calendario-claro.png" width="300" alt="Tema claro con resaltado azul"> |
+
 ### Idioma
 
 La app está en castellano, catalán e inglés. Por defecto usa el idioma del sistema, pero en los ajustes se puede elegir otro a mano. El idioma elegido se aplica a la pantalla de ajustes, a los nombres de meses y días del calendario y a la leyenda de las estaciones.
@@ -32,6 +44,12 @@ La app está en castellano, catalán e inglés. Por defecto usa el idioma del si
 ### Estaciones
 
 Las estaciones empiezan el día real de cada equinoccio y solsticio. La app los calcula sin conexión con el algoritmo de Jean Meeus (*Astronomical Algorithms*, cap. 27), con un error de alrededor de un minuto. Luego los pasa a la zona horaria del móvil para saber en qué día cae cada uno. Debajo del calendario aparece una leyenda con el color y la fecha de inicio de cada estación.
+
+En la opción «Fondo de cada mes tintado», fíjate en junio, septiembre y diciembre: la tarjeta cambia de color justo el día en que empieza la nueva estación.
+
+| Casilla de cada día tintada | Fondo de cada mes tintado | En inglés |
+| :---: | :---: | :---: |
+| <img src="docs/images/estaciones-casillas.png" width="260" alt="Cada día con una casilla del color de su estación"> | <img src="docs/images/estaciones-tarjetas.png" width="260" alt="Cada mes en una tarjeta tintada, partida en escalera donde cambia la estación"> | <img src="docs/images/estaciones-tarjetas-ingles.png" width="260" alt="Calendario con estaciones en inglés"> |
 
 ## Descargar el APK
 
@@ -51,7 +69,7 @@ Para instalarlo, ábrelo en el móvil y permite «Instalar apps desconocidas» p
 ./gradlew testDebugUnitTest  # tests de la lógica de calendario y del dibujo
 ```
 
-Los tests de dibujo (`YearCalendarRendererTest`) usan Robolectric con gráficos nativos. Generan imágenes de ejemplo en `app/build/calendar-previews/`. Robolectric descarga por su cuenta un runtime de Android. Si esa descarga falla (sin conexión o detrás de un proxy), puedes bajar antes los jars `android-all-instrumented` a una carpeta y pasarla con `-ProbolectricDepsDir=/ruta`.
+Los tests de dibujo (`YearCalendarRendererTest` y `MainActivityTest`) usan Robolectric con gráficos nativos. Generan imágenes de ejemplo en `app/build/calendar-previews/`. Las imágenes de este README (`docs/images/`) salen de ahí, recortadas y comprimidas. Robolectric descarga por su cuenta un runtime de Android. Si esa descarga falla (sin conexión o detrás de un proxy), puedes bajar antes los jars `android-all-instrumented` a una carpeta y pasarla con `-ProbolectricDepsDir=/ruta`.
 
 ## Limitaciones conocidas
 
