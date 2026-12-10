@@ -25,6 +25,16 @@ class Settings(context: Context) {
         get() = prefs.getBoolean(KEY_DIM_PAST, true)
         set(value) = prefs.edit { putBoolean(KEY_DIM_PAST, value) }
 
+    var seasonDisplay: SeasonDisplay
+        get() = prefs.getString(KEY_SEASONS, null)
+            ?.let { name -> SeasonDisplay.entries.firstOrNull { it.name == name } }
+            ?: SeasonDisplay.NONE
+        set(value) = prefs.edit { putString(KEY_SEASONS, value.name) }
+
+    var southernHemisphere: Boolean
+        get() = prefs.getBoolean(KEY_SOUTH, false)
+        set(value) = prefs.edit { putBoolean(KEY_SOUTH, value) }
+
     /** Whether the lock screen wallpaper is refreshed automatically every day. */
     var autoUpdate: Boolean
         get() = prefs.getBoolean(KEY_AUTO, false)
@@ -35,6 +45,8 @@ class Settings(context: Context) {
         accentColor = accentColor,
         weekStartsMonday = weekStartsMonday,
         dimPastDays = dimPastDays,
+        seasonDisplay = seasonDisplay,
+        southernHemisphere = southernHemisphere,
     )
 
     private companion object {
@@ -43,5 +55,7 @@ class Settings(context: Context) {
         const val KEY_MONDAY = "week_starts_monday"
         const val KEY_DIM_PAST = "dim_past_days"
         const val KEY_AUTO = "auto_update"
+        const val KEY_SEASONS = "season_display"
+        const val KEY_SOUTH = "southern_hemisphere"
     }
 }
