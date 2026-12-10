@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="preview">Previsualització del calendari</string>
+    <string name="section_style">Aparença</string>
+    <string name="dark_theme">Tema fosc</string>
+    <string name="week_starts_monday">La setmana comença en dilluns</string>
+    <string name="dim_past_days">Atenuar els dies passats</string>
+    <string name="accent_color">Color de ressaltat</string>
+    <string name="section_seasons">Estacions</string>
+    <string name="season_display_none">Sense estacions</string>
+    <string name="season_display_tiles">Casella de cada dia tenyida</string>
+    <string name="season_display_cards">Fons de cada mes tenyit</string>
+    <string name="southern_hemisphere">Hemisferi sud</string>
+    <string name="seasons_hint">Les estacions comencen el dia real de cada equinocci i solstici, calculat per a la teva zona horària.</string>
+    <string name="season_spring">Primavera</string>
+    <string name="season_summer">Estiu</string>
+    <string name="season_autumn">Tardor</string>
+    <string name="season_winter">Hivern</string>
+    <string name="section_lock_screen">Pantalla de bloqueig</string>
+    <string name="auto_update">Actualitzar automàticament cada dia</string>
+    <string name="auto_update_hint">Canvia el fons de la pantalla de bloqueig poc després de mitjanit, en reiniciar i en canviar la data o la zona horària.</string>
+    <string name="apply">Posar a la pantalla de bloqueig</string>
+    <string name="applied">Calendari posat a la pantalla de bloqueig</string>
+    <string name="not_allowed">Aquest dispositiu no permet canviar el fons de pantalla</string>
+    <string name="failed">No s\'ha pogut canviar el fons de pantalla</string>
+</resources>

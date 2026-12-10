@@ -6,6 +6,8 @@ data class CalendarStyle(
     val accentColor: Int = DEFAULT_ACCENT,
     val weekStartsMonday: Boolean = true,
     val dimPastDays: Boolean = true,
+    val seasonDisplay: SeasonDisplay = SeasonDisplay.NONE,
+    val southernHemisphere: Boolean = false,
 ) {
     companion object {
         const val DEFAULT_ACCENT = 0xFFE53935.toInt()

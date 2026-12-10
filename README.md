@@ -15,9 +15,18 @@ App Android que pone como fondo de la **pantalla de bloqueo** un calendario del 
 - Semana que empieza en lunes o en domingo
 - Atenuar los días pasados
 - Color de resaltado
+- Estaciones, con tres opciones:
+  - **Sin estaciones**
+  - **Casilla de cada día tintada**: cada día lleva un fondo con el color de su estación.
+  - **Fondo de cada mes tintado**: cada mes va en una tarjeta tintada. Si la estación cambia a mitad de mes, la tarjeta se parte en escalera siguiendo las semanas.
+- Hemisferio sur (invierte las estaciones)
 - Actualización automática diaria (si está desactivada, el fondo solo cambia al pulsar «Poner en la pantalla de bloqueo»)
 
-Los nombres de meses y días salen del idioma del sistema.
+Los nombres de meses y días salen del idioma del sistema. La interfaz está en castellano y en catalán.
+
+### Estaciones
+
+Las estaciones empiezan el día real de cada equinoccio y solsticio. La app los calcula sin conexión con el algoritmo de Jean Meeus (*Astronomical Algorithms*, cap. 27), con un error de alrededor de un minuto. Luego los pasa a la zona horaria del móvil para saber en qué día cae cada uno. Debajo del calendario aparece una leyenda con el color y la fecha de inicio de cada estación.
 
 ## Descargar el APK
 

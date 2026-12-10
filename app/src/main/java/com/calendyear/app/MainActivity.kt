@@ -8,6 +8,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.RadioGroup
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -33,6 +34,8 @@ class MainActivity : AppCompatActivity() {
         bindSwitch(R.id.switch_dark, settings.darkTheme) { settings.darkTheme = it }
         bindSwitch(R.id.switch_monday, settings.weekStartsMonday) { settings.weekStartsMonday = it }
         bindSwitch(R.id.switch_dim_past, settings.dimPastDays) { settings.dimPastDays = it }
+        bindSwitch(R.id.switch_southern, settings.southernHemisphere) { settings.southernHemisphere = it }
+        bindSeasonOptions()
 
         findViewById<MaterialSwitch>(R.id.switch_auto).apply {
             isChecked = settings.autoUpdate
@@ -65,6 +68,24 @@ class MainActivity : AppCompatActivity() {
                 onChange(checked)
                 onStyleChanged()
             }
+        }
+    }
+
+    private fun bindSeasonOptions() {
+        val group = findViewById<RadioGroup>(R.id.season_group)
+        val southern = findViewById<View>(R.id.switch_southern)
+        val ids = mapOf(
+            SeasonDisplay.NONE to R.id.season_none,
+            SeasonDisplay.DAY_TILES to R.id.season_tiles,
+            SeasonDisplay.MONTH_CARDS to R.id.season_cards,
+        )
+        group.check(ids.getValue(settings.seasonDisplay))
+        southern.isEnabled = settings.seasonDisplay != SeasonDisplay.NONE
+        group.setOnCheckedChangeListener { _, checkedId ->
+            val display = ids.entries.first { it.value == checkedId }.key
+            settings.seasonDisplay = display
+            southern.isEnabled = display != SeasonDisplay.NONE
+            onStyleChanged()
         }
     }
 
@@ -109,7 +130,7 @@ class MainActivity : AppCompatActivity() {
         val w = screenW / 2
         val h = screenH / 2
         executor.execute {
-            val bitmap = YearCalendarRenderer.render(w, h, style)
+            val bitmap = YearCalendarRenderer.render(w, h, style, seasonLabel = { it.label(this) })
             mainHandler.post {
                 if (!isDestroyed) preview.setImageBitmap(bitmap)
             }
