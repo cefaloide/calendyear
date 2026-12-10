@@ -36,6 +36,7 @@ class MainActivity : AppCompatActivity() {
         bindSwitch(R.id.switch_dim_past, settings.dimPastDays) { settings.dimPastDays = it }
         bindSwitch(R.id.switch_southern, settings.southernHemisphere) { settings.southernHemisphere = it }
         bindSeasonOptions()
+        bindLanguageOptions()
 
         findViewById<MaterialSwitch>(R.id.switch_auto).apply {
             isChecked = settings.autoUpdate
@@ -89,6 +90,26 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun bindLanguageOptions() {
+        val group = findViewById<RadioGroup>(R.id.language_group)
+        val ids = mapOf(
+            AppLanguage.SYSTEM to R.id.language_system,
+            AppLanguage.SPANISH to R.id.language_es,
+            AppLanguage.CATALAN to R.id.language_ca,
+            AppLanguage.ENGLISH to R.id.language_en,
+        )
+        group.check(ids.getValue(settings.language))
+        group.setOnCheckedChangeListener { _, checkedId ->
+            val language = ids.entries.first { it.value == checkedId }.key
+            if (language == settings.language) return@setOnCheckedChangeListener
+            settings.language = language
+            // Redraw the lock screen in the new language right away.
+            if (settings.autoUpdate) applyWallpaper(showToast = false)
+            // Recreates the activity with the new language.
+            language.applyToApp()
+        }
+    }
+
     /** Re-render the preview and, if auto update is on, the wallpaper too. */
     private fun onStyleChanged() {
         refreshPreview()
@@ -130,7 +151,11 @@ class MainActivity : AppCompatActivity() {
         val w = screenW / 2
         val h = screenH / 2
         executor.execute {
-            val bitmap = YearCalendarRenderer.render(w, h, style, seasonLabel = { it.label(this) })
+            val bitmap = YearCalendarRenderer.render(
+                w, h, style,
+                locale = settings.language.locale(),
+                seasonLabel = { it.label(this) },
+            )
             mainHandler.post {
                 if (!isDestroyed) preview.setImageBitmap(bitmap)
             }

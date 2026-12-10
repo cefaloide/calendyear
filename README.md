@@ -22,7 +22,12 @@ App Android que pone como fondo de la **pantalla de bloqueo** un calendario del 
 - Hemisferio sur (invierte las estaciones)
 - Actualización automática diaria (si está desactivada, el fondo solo cambia al pulsar «Poner en la pantalla de bloqueo»)
 
-Los nombres de meses y días salen del idioma del sistema. La interfaz está en castellano y en catalán.
+### Idioma
+
+La app está en castellano, catalán e inglés. Por defecto usa el idioma del sistema, pero en los ajustes se puede elegir otro a mano. El idioma elegido se aplica a la pantalla de ajustes, a los nombres de meses y días del calendario y a la leyenda de las estaciones.
+
+- Usa las APIs de idioma por app de AndroidX (`AppCompatDelegate.setApplicationLocales`). En Android 13 o superior la elección también aparece en *Ajustes del sistema → Apps → CalendYear → Idioma*.
+- El fondo que se genera a medianoche lee el idioma guardado en los ajustes de la app, así que no depende del estado de AppCompat.
 
 ### Estaciones
 

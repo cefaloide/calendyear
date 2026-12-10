@@ -24,9 +24,13 @@ object LockScreenWallpaper {
         }
         return try {
             val (width, height) = screenSize(context)
+            val settings = Settings(context)
+            val language = settings.language
+            val localized = language.wrap(context)
             val bitmap = YearCalendarRenderer.render(
-                width, height, Settings(context).style(), today,
-                seasonLabel = { it.label(context) },
+                width, height, settings.style(), today,
+                locale = language.locale(),
+                seasonLabel = { it.label(localized) },
             )
             wallpaperManager.setBitmap(bitmap, null, true, WallpaperManager.FLAG_LOCK)
             bitmap.recycle()

@@ -81,6 +81,21 @@ class YearCalendarRendererTest {
         )
     }
 
+    @Test
+    fun seasonCardsInEnglish() {
+        render(
+            CalendarStyle(seasonDisplay = SeasonDisplay.MONTH_CARDS),
+            "seasons-cards-english",
+            Locale.UK,
+            mapOf(
+                Season.SPRING to "Spring",
+                Season.SUMMER to "Summer",
+                Season.AUTUMN to "Autumn",
+                Season.WINTER to "Winter",
+            ),
+        )
+    }
+
     /** Each season's tint over the dark background must appear somewhere. */
     private fun assertAllSeasonTints(bitmap: Bitmap) {
         val pixels = IntArray(bitmap.width * bitmap.height)

@@ -16,6 +16,8 @@
     <string name="season_summer">Estiu</string>
     <string name="season_autumn">Tardor</string>
     <string name="season_winter">Hivern</string>
+    <string name="section_language">Idioma</string>
+    <string name="language_system">Idioma del sistema</string>
     <string name="section_lock_screen">Pantalla de bloqueig</string>
     <string name="auto_update">Actualitzar automàticament cada dia</string>
     <string name="auto_update_hint">Canvia el fons de la pantalla de bloqueig poc després de mitjanit, en reiniciar i en canviar la data o la zona horària.</string>
