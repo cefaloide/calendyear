@@ -17,6 +17,12 @@
     <string name="season_summer">Verano</string>
     <string name="season_autumn">Otoño</string>
     <string name="season_winter">Invierno</string>
+    <string name="section_language">Idioma</string>
+    <string name="language_system">Idioma del sistema</string>
+    <!-- Each language is shown in its own language, so these are not translated. -->
+    <string name="language_name_es" translatable="false">Español</string>
+    <string name="language_name_ca" translatable="false">Català</string>
+    <string name="language_name_en" translatable="false">English</string>
     <string name="section_lock_screen">Pantalla de bloqueo</string>
     <string name="auto_update">Actualizar automáticamente cada día</string>
     <string name="auto_update_hint">Cambia el fondo de la pantalla de bloqueo poco después de medianoche, al reiniciar y al cambiar la fecha o la zona horaria.</string>

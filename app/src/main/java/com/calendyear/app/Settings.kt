@@ -35,6 +35,12 @@ class Settings(context: Context) {
         get() = prefs.getBoolean(KEY_SOUTH, false)
         set(value) = prefs.edit { putBoolean(KEY_SOUTH, value) }
 
+    var language: AppLanguage
+        get() = prefs.getString(KEY_LANGUAGE, null)
+            ?.let { name -> AppLanguage.entries.firstOrNull { it.name == name } }
+            ?: AppLanguage.SYSTEM
+        set(value) = prefs.edit { putString(KEY_LANGUAGE, value.name) }
+
     /** Whether the lock screen wallpaper is refreshed automatically every day. */
     var autoUpdate: Boolean
         get() = prefs.getBoolean(KEY_AUTO, false)
@@ -57,5 +63,6 @@ class Settings(context: Context) {
         const val KEY_AUTO = "auto_update"
         const val KEY_SEASONS = "season_display"
         const val KEY_SOUTH = "southern_hemisphere"
+        const val KEY_LANGUAGE = "language"
     }
 }

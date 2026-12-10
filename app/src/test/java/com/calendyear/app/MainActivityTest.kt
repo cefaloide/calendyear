@@ -5,6 +5,8 @@ import android.graphics.Canvas
 import android.os.Looper
 import android.view.View
 import android.widget.RadioButton
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.test.core.app.ApplicationProvider
 import java.io.File
 import java.time.Duration
 import org.junit.Assert.assertEquals
@@ -20,7 +22,7 @@ import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], qualifiers = "es-rES-w411dp-h1600dp")
+@Config(sdk = [34], qualifiers = "es-rES-w411dp-h1900dp")
 class MainActivityTest {
 
     @Test
@@ -49,6 +51,39 @@ class MainActivityTest {
         assertFalse(activity.findViewById<RadioButton>(R.id.season_none).isChecked)
         assertFalse(activity.findViewById<RadioButton>(R.id.season_cards).isChecked)
         saveScreenshot(activity.window.decorView.rootView, "settings-screen")
+    }
+
+    @Test
+    fun choosingALanguageSavesAndAppliesIt() {
+        val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        assertTrue(activity.findViewById<RadioButton>(R.id.language_system).isChecked)
+
+        activity.findViewById<RadioButton>(R.id.language_en).performClick()
+        shadowOf(Looper.getMainLooper()).idle()
+
+        assertEquals(AppLanguage.ENGLISH, Settings(activity).language)
+        assertEquals("en", AppCompatDelegate.getApplicationLocales().toLanguageTags())
+
+        // Back to the system language clears the app-specific language.
+        val recreated = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        assertTrue(recreated.findViewById<RadioButton>(R.id.language_en).isChecked)
+        recreated.findViewById<RadioButton>(R.id.language_system).performClick()
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(AppLanguage.SYSTEM, Settings(activity).language)
+        assertTrue(AppCompatDelegate.getApplicationLocales().isEmpty)
+    }
+
+    @Test
+    @Config(qualifiers = "en-rGB-w411dp-h1900dp")
+    fun settingsScreenInEnglish() {
+        Settings(ApplicationProvider.getApplicationContext()).language = AppLanguage.ENGLISH
+        val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        activity.findViewById<RadioButton>(R.id.season_cards).performClick()
+        Thread.sleep(1500)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
+        assertEquals("Language", activity.getString(R.string.section_language))
+        assertTrue(activity.findViewById<RadioButton>(R.id.language_en).isChecked)
+        saveScreenshot(activity.window.decorView.rootView, "settings-screen-en")
     }
 
     private fun saveScreenshot(view: View, name: String) {

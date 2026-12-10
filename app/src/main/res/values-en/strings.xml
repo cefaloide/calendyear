@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="preview">Calendar preview</string>
+    <string name="section_style">Appearance</string>
+    <string name="dark_theme">Dark theme</string>
+    <string name="week_starts_monday">Week starts on Monday</string>
+    <string name="dim_past_days">Dim past days</string>
+    <string name="accent_color">Highlight colour</string>
+    <string name="section_seasons">Seasons</string>
+    <string name="season_display_none">No seasons</string>
+    <string name="season_display_tiles">Tint each day\'s tile</string>
+    <string name="season_display_cards">Tint each month\'s background</string>
+    <string name="southern_hemisphere">Southern hemisphere</string>
+    <string name="seasons_hint">Seasons start on the actual day of each equinox and solstice, calculated for your time zone.</string>
+    <string name="season_spring">Spring</string>
+    <string name="season_summer">Summer</string>
+    <string name="season_autumn">Autumn</string>
+    <string name="season_winter">Winter</string>
+    <string name="section_language">Language</string>
+    <string name="language_system">System language</string>
+    <string name="section_lock_screen">Lock screen</string>
+    <string name="auto_update">Update automatically every day</string>
+    <string name="auto_update_hint">Changes the lock screen wallpaper shortly after midnight, after a restart and when the date or time zone changes.</string>
+    <string name="apply">Set on lock screen</string>
+    <string name="applied">Calendar set on the lock screen</string>
+    <string name="not_allowed">This device doesn\'t allow changing the wallpaper</string>
+    <string name="failed">Couldn\'t change the wallpaper</string>
+</resources>
