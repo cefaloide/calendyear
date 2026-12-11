@@ -9,6 +9,7 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RadioGroup
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -52,6 +53,9 @@ class MainActivity : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.button_apply).setOnClickListener { applyWallpaper() }
+
+        findViewById<TextView>(R.id.version).text =
+            getString(R.string.version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE)
 
         buildColorRow()
         refreshPreview()

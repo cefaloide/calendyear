@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.os.Looper
 import android.view.View
 import android.widget.RadioButton
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.test.core.app.ApplicationProvider
 import java.io.File
@@ -94,6 +95,10 @@ class MainActivityTest {
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
         assertEquals("Idioma", activity.getString(R.string.section_language))
         assertTrue(activity.findViewById<RadioButton>(R.id.language_system).isChecked)
+        assertEquals(
+            "Versión ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+            activity.findViewById<TextView>(R.id.version).text.toString(),
+        )
         saveScreenshot(activity.window.decorView.rootView, "settings-screen-es")
     }
 

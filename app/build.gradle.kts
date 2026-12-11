@@ -11,8 +11,10 @@ android {
         applicationId = "com.calendyear.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        // To publish a new version: increase both, then merge to main.
+        // CI creates the GitHub release "v<versionName>" with its APK.
+        versionCode = 2
+        versionName = "1.1"
     }
 
     buildTypes {
@@ -23,6 +25,10 @@ android {
                 "proguard-rules.pro"
             )
         }
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     androidResources {
@@ -67,4 +73,10 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.14.1")
     testImplementation("androidx.test:core:1.6.1")
+}
+
+/** Prints versionName; used by CI to name the release. */
+tasks.register("printVersionName") {
+    val versionName = android.defaultConfig.versionName
+    doLast { println(versionName) }
 }

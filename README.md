@@ -53,9 +53,20 @@ En la opción «Fondo de cada mes tintado», fíjate en junio, septiembre y dici
 
 ## Descargar el APK
 
-Cada push a `main` compila la app con GitHub Actions y publica el APK en la release **latest** del repositorio (Releases → latest → `CalendYear.apk`).
+En [Releases](https://github.com/cefaloide/calendyear/releases) hay dos tipos de release:
+
+- **`vX.Y`** (por ejemplo `v1.1`): una por versión, con su APK `CalendYear-X.Y.apk` y la lista de cambios. No se modifican, así que sirven de historial.
+- **`latest`**: siempre la última compilación de `main`, con el APK `CalendYear.apk`. Se vuelve a crear en cada push, aunque no cambie la versión.
 
 Para instalarlo, ábrelo en el móvil y permite «Instalar apps desconocidas» para la app desde la que lo abras. Es un APK de depuración, pensado para uso personal y no para Google Play.
+
+La versión instalada aparece al final de la pantalla de ajustes, por ejemplo «Versión 1.1 (2)».
+
+## Publicar una versión nueva
+
+1. En `app/build.gradle.kts`, sube `versionName` (por ejemplo de `1.1` a `1.2`) y `versionCode` (siempre +1; Android lo usa para saber que es una actualización).
+2. Fusiona el cambio en `main`.
+3. GitHub Actions compila la app y crea la release `v1.2` con su APK y las notas generadas a partir de los pull requests. Si `v1.2` ya existía, no la toca y solo actualiza `latest`.
 
 ## Requisitos
 
