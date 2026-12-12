@@ -1,5 +1,6 @@
 package com.calendyear.app
 
+import android.app.AlarmManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Looper
@@ -12,8 +13,11 @@ import java.io.File
 import java.time.Duration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.google.android.material.materialswitch.MaterialSwitch
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
@@ -25,6 +29,19 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "es-rES-w411dp-h1900dp")
 class MainActivityTest {
+
+    @Test
+    fun autoUpdateIsOnByDefaultAndSchedulesTheNightlyAlarm() {
+        val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        assertTrue(Settings(activity).autoUpdate)
+        assertTrue(activity.findViewById<MaterialSwitch>(R.id.switch_auto).isChecked)
+        val alarms = shadowOf(activity.getSystemService(AlarmManager::class.java))
+        assertNotNull(alarms.nextScheduledAlarm)
+
+        activity.findViewById<MaterialSwitch>(R.id.switch_auto).performClick()
+        assertFalse(Settings(activity).autoUpdate)
+        assertNull(alarms.nextScheduledAlarm)
+    }
 
     @Test
     fun seasonOptionsAreSavedAndEnableHemisphereSwitch() {

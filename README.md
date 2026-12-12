@@ -26,7 +26,7 @@ App Android que pone como fondo de la **pantalla de bloqueo** un calendario del 
   - **Casilla de cada día tintada**: cada día lleva un fondo con el color de su estación.
   - **Fondo de cada mes tintado**: cada mes va en una tarjeta tintada. Si la estación cambia a mitad de mes, la tarjeta se parte en escalera siguiendo las semanas.
 - Hemisferio sur (invierte las estaciones)
-- Actualización automática diaria (si está desactivada, el fondo solo cambia al pulsar «Poner en la pantalla de bloqueo»)
+- Actualización automática diaria, activada por defecto (si se desactiva, el fondo solo cambia al pulsar «Poner en la pantalla de bloqueo»)
 
 <br clear="right">
 

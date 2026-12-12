@@ -41,9 +41,9 @@ class Settings(context: Context) {
             ?: AppLanguage.SYSTEM
         set(value) = prefs.edit { putString(KEY_LANGUAGE, value.name) }
 
-    /** Whether the lock screen wallpaper is refreshed automatically every day. */
+    /** Whether the lock screen wallpaper is refreshed automatically every day (on by default). */
     var autoUpdate: Boolean
-        get() = prefs.getBoolean(KEY_AUTO, false)
+        get() = prefs.getBoolean(KEY_AUTO, true)
         set(value) = prefs.edit { putBoolean(KEY_AUTO, value) }
 
     fun style() = CalendarStyle(

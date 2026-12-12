@@ -58,10 +58,18 @@ jobs:
             echo "Release v$VERSION already exists: increase versionName to publish a new one."
           else
             cp app/build/outputs/apk/debug/app-debug.apk "CalendYear-$VERSION.apk"
+            # Notes cover the changes since the previous version (v*), not
+            # since "latest", which is recreated on every push.
+            PREVIOUS=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq \
+              '[.[] | select(.prerelease | not) | select(.draft | not) | .tag_name | select(startswith("v"))] | first // empty')
+            NOTES_FROM=()
+            if [ -n "$PREVIOUS" ]; then
+              NOTES_FROM=(--notes-start-tag "$PREVIOUS")
+            fi
             gh release create "v$VERSION" "CalendYear-$VERSION.apk" \
               --target "$GITHUB_SHA" \
               --title "CalendYear $VERSION" \
-              --generate-notes
+              --generate-notes "${NOTES_FROM[@]}"
           fi
 
       - name: Publish APK as "latest" release
