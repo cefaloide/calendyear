@@ -51,6 +51,9 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+        // Auto update is on by default: make sure the nightly alarm exists even
+        // if the switch was never touched. Rescheduling replaces the same alarm.
+        if (settings.autoUpdate) DailyScheduler.scheduleNext(this)
 
         findViewById<Button>(R.id.button_apply).setOnClickListener { applyWallpaper() }
 
