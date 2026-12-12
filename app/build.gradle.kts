@@ -13,8 +13,8 @@ android {
         targetSdk = 35
         // To publish a new version: increase both, then merge to main.
         // CI creates the GitHub release "v<versionName>" with its APK.
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
 
     buildTypes {
