@@ -30,4 +30,5 @@
     <string name="applied">Calendario puesto en la pantalla de bloqueo</string>
     <string name="not_allowed">Este dispositivo no permite cambiar el fondo de pantalla</string>
     <string name="failed">No se pudo cambiar el fondo de pantalla</string>
+    <string name="version">Versión %1$s (%2$d)</string>
 </resources>
